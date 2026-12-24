@@ -1,26 +1,160 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fcfcfb;
+  --surface: #f5f4f1;
+  --foreground: #07162b;
+  --muted: #5a6778;
+  --border: #e5e4df;
+  --coral: #ff5a36;
+  --coral-soft: #fff2ee;
+  --navy: #0a1b30;
+  --navy-deep: #061428;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: var(--font-serif), ui-serif, Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html,
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* Signature Freefall sky gradient fallback (blends smoothly with cloud photo) */
+.sky-gradient {
+  background: linear-gradient(
+    180deg,
+    #9db8f2 0%,
+    #b6c2f0 32%,
+    #dcd0ec 58%,
+    #f6d5c9 80%,
+    #f4b49a 100%
+  );
+}
+
+/* Soft glass frame */
+.glass-frame {
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 24px 64px -20px rgba(7, 22, 43, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-14deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-10deg);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes floatShadow {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(0.84);
+    opacity: 0.2;
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-120%) rotate(20deg);
+  }
+  100% {
+    transform: translateX(220%) rotate(20deg);
+  }
+}
+
+@keyframes shakeOnce {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  16% {
+    transform: translateX(-10px) rotate(-4deg);
+  }
+  32% {
+    transform: translateX(10px) rotate(4deg);
+  }
+  48% {
+    transform: translateX(-7px) rotate(-2deg);
+  }
+  64% {
+    transform: translateX(7px) rotate(2deg);
+  }
+  80% {
+    transform: translateX(-3px);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.2s ease-in-out infinite;
+}
+
+.animate-float-shadow {
+  animation: floatShadow 4.2s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2.1s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+
+.animate-pulse-ring-delay {
+  animation: pulseRing 2.1s cubic-bezier(0.2, 0.7, 0.3, 1) 0.7s infinite;
+}
+
+.animate-pulse-ring-delay-2 {
+  animation: pulseRing 2.1s cubic-bezier(0.2, 0.7, 0.3, 1) 1.4s infinite;
+}
+
+.animate-shimmer-sweep {
+  animation: shimmerSweep 2.4s ease-in-out infinite;
+}
+
+.animate-shake-error {
+  animation: shakeOnce 0.65s ease-in-out;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 2.4s linear infinite;
+}
+
+/* Dotted trail decoration */
+.trail-dots {
+  stroke-dasharray: 2 7;
+  stroke-linecap: round;
 }
